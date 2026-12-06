@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I \"$HOME/.claude/hooks/lint.py\"",
+            "timeout": 60,
+            "statusMessage": "Running final lint checks"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt|idle_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "notify-send 'Claude Code' \"$(basename \"$PWD\"): Attention required\""
+          }
+        ]
+      }
+    ]
+  }
+}

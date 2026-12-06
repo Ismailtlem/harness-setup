@@ -1,0 +1,8 @@
+# Personal Claude Code configuration and isolated checkouts
+.claude/settings.local.json
+.claude/worktrees/
+
+# Local secrets; keep a sanitized example shareable
+.env
+.env.*
+!.env.example
