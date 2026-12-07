@@ -17,7 +17,7 @@ A minimal [AGENTS.md](https://agents.md) starter for frontend, backend, script, 
 
 ## Worked example
 
-See [examples/fastapi-backend/](examples/fastapi-backend/README.md) for a filled-in backend setup inspired by `darindex-api`: a project guide, Claude Code import, and task-specific architecture, coding, API, and testing docs. It illustrates how to adapt the starter; it is not a runnable application or configuration for this repository.
+See [examples/darindex-api/](examples/darindex-api/README.md) for the actual `darindex-api` agent guide and topic docs, copied without rewriting. Verified documentation issues are fixed in the source project before refreshing the example. This is a documentation-only snapshot, not a runnable application or configuration for this repository.
 
 ## Optional installations
 
