@@ -15,6 +15,10 @@ A minimal [AGENTS.md](https://agents.md) starter for frontend, backend, script, 
 - Merge `.gitignore` entries and existing instructions rather than overwriting them.
 - Keep credentials and personal configuration out of the shared setup.
 
+## Worked example
+
+See [examples/fastapi-backend/](examples/fastapi-backend/README.md) for a filled-in backend setup inspired by `darindex-api`: a project guide, Claude Code import, and task-specific architecture, coding, API, and testing docs. It illustrates how to adapt the starter; it is not a runnable application or configuration for this repository.
+
 ## Optional installations
 
 - Anthropic [frontend-design skill](global/README.md#frontend-design-skill): visual-design guidance for frontend work; complements framework-specific agents.
