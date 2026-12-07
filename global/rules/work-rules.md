@@ -1,5 +1,7 @@
 # Work Rules
 
+<!-- Use global CLAUDE.md or AGENTS.md for short instructions that apply across projects and most tasks (e.g., protect secrets). Use rule files for detailed procedures or instructions for specific tasks or file types (e.g., how to review and commit changes). -->
+
 - Work on one feature at a time; run checks appropriate to the change before starting the next.
 - Stay on the repository's default branch; do not create a separate branch.
 - Stage only task-related changes when preparing an authorized commit; preserve existing staging and unrelated edits, including within the same file.

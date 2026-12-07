@@ -1,5 +1,7 @@
 # Global Agent Rules
 
+<!-- Use global CLAUDE.md or AGENTS.md for short instructions that apply across projects and most tasks (e.g., protect secrets). Use rule files for detailed procedures or instructions for specific tasks or file types (e.g., how to review and commit changes). -->
+
 ## Work Rules
 
 - Read applicable project instructions and follow existing code patterns.
