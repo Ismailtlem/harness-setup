@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Dependencies and lock files
+uv.lock
+
+# Environment and secrets
+.env
+.env.*
+
+# Raw and scraped data
+scrapped-data/
+
+# ETL and one-off scripts
+scripts/
+
+# Generated migrations
+alembic/versions/
+
+# Course reference material (inspect explicitly when needed)
+learn-harness-engineering/
+
+# Version-control internals
+.git/
+
+# Logs and temporary files
+*.log
+*.tmp
