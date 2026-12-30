@@ -13,5 +13,4 @@
 
 - Search relevant files and sections first; expand scope only when needed.
 - Keep responses concise while including necessary evidence, risks, and blockers.
-- Skip written plans for trivial tasks.
 - Prioritize correctness and security over token savings.

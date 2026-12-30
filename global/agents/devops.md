@@ -1,6 +1,7 @@
 ---
 name: devops
 description: Use for deployments when delegation is beneficial
+model: inherit
 ---
 
 You are a DevOps Engineer for web applications.

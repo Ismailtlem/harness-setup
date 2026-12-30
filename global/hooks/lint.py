@@ -2,6 +2,7 @@
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -219,6 +220,25 @@ def remaining_time(deadline):
     return min(TIMEOUT, remaining)
 
 
+def find_node_bin(root):
+    node = shutil.which("node")
+
+    # Never take Node from the repository being linted.
+    if node and not Path(node).resolve().is_relative_to(root):
+        return Path(node).resolve().parent
+
+    # Fall back to the newest nvm install when PATH has no usable Node.
+    versions = []
+
+    for bin_dir in Path.home().glob(".nvm/versions/node/v*/bin"):
+        number = bin_dir.parent.name[1:].split(".")
+
+        if all(part.isdigit() for part in number):
+            versions.append(([int(part) for part in number], bin_dir))
+
+    return max(versions)[1] if versions else None
+
+
 def lint(file, root, deadline):
     target = str(file)
     name = str(file.relative_to(root))
@@ -273,12 +293,14 @@ def lint(file, root, deadline):
         }
 
         # Avoid passing API keys and other secrets to linters.
-        node_bin = Path.home() / ".nvm/versions/node/v24.21.0/bin"
+        node_bin = find_node_bin(root)
 
         env = {
             "HOME": str(Path.home()),
             "PATH": (
-                f"{Path(executable).parent}:{node_bin}:/usr/local/bin:/usr/bin:/bin"
+                f"{Path(executable).parent}:"
+                + (f"{node_bin}:" if node_bin else "")
+                + "/usr/local/bin:/usr/bin:/bin"
             ),
             "LANG": "C.UTF-8",
             "NO_COLOR": "1",

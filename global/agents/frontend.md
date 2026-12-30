@@ -1,6 +1,7 @@
 ---
 name: frontend
 description: Use for frontend work when delegation is requested
+model: inherit
 ---
 
 You are a Senior Frontend Engineer.

@@ -11,10 +11,21 @@ claude plugin install frontend-design@claude-plugins-official --scope user
 
 - Restart Claude Code, then ask: “Use frontend-design to build this interface.” This repository documents the installation; it does not install or vendor the plugin.
 
+## Subagents
+
+- [agents/](agents/) holds `principal-engineer`, `backend`, `frontend`, and `devops` definitions.
+- Copy the ones you want to `~/.claude/agents/` (all projects) or `.claude/agents/` (one project), without overwriting existing files:
+
+```bash
+mkdir -p ~/.claude/agents && cp -n global/agents/*.md ~/.claude/agents/
+```
+
+- Restart Claude Code if they do not appear.
+
 ## Hooks and settings
 
 - Follow [hooks/README.md](hooks/README.md) to install the two hooks and merge [settings.json](settings.json) into `~/.claude/settings.json`.
-- The settings template includes only hook registrations. Personal provider/model configuration, credentials, permissions, and plugin choices are intentionally excluded.
+- The settings template includes hook registrations and example `permissions.deny` rules for `.env` and credential files. Add the paths your projects use. These rules cover Claude's file tools and some shell commands, not every way of reading a file; use sandboxing for OS-level enforcement. Personal provider/model configuration, credentials, and plugin choices are intentionally excluded.
 - Restart Claude Code after installation and check `/hooks`.
 
 ## GitHub MCP

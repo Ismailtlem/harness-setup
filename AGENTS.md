@@ -1,56 +1,27 @@
 # Project Agent Guide
 
-- Describe the project's purpose, main capabilities, stack, and important constraints.
+`harness-setup` is a set of starter instructions and configuration for Claude Code, Codex, and other coding agents. It is Markdown and JSON plus one Python hook; there is no application or build.
 
-## Configuration and Safety
+## Layout
 
-- Define configuration, ignore rules, secrets handling, and actions requiring approval.
-- Never expose credentials, bypass permissions, or discard unrelated work.
+- `templates/`: blank per-project starter (`AGENTS.md`, `CLAUDE.md`, `docs/`). Placeholders are intentional.
+- `global/`: user-level templates (global rules, subagents, hooks, settings, MCP).
+- `examples/darindex-api/`: documentation snapshot of another project.
+- `README.md`: installation steps; update it when files move or setup changes.
 
-## Topic Docs
+## Rules
 
-- Link documentation by task so agents read only the guidance they need.
-
-| Task                                                                        | Read before starting                           |
-|-----------------------------------------------------------------------------|------------------------------------------------|
-| Add or change implementation code, scripts, or infrastructure configuration | [Coding Standards](docs/CODING-STANDARDS.md)   |
-| Add modules, change components, or decide where code belongs                | [Architecture](docs/ARCHITECTURE.md)           |
-| Add or change public interfaces, endpoints, or command contracts            | [API and Interface Conventions](docs/API.md)   |
-| Add or change tests                                                         | [Testing Standards](docs/testing-standards.md) |
+- Editing `global/` does not change the live setup in `~/.claude` or `~/.codex`; do not edit those unless asked.
+- Never edit the copied files in `examples/darindex-api/`; follow its [README](examples/darindex-api/README.md) to refresh them.
+- Keep templates generic and free of personal details and credentials.
+- `global/hooks/lint.py` runs on other people's repositories: no auto-fixes, installs, or passing secrets to linters.
+- Verify claims about tool behavior against current official documentation.
 
 ## Verification
 
-- Add this repository's check commands and where to run them:
-  - Tests: Not configured.
-  - Lint/type checks: Not configured.
-  - Build/validation: Not configured.
-- Run applicable checks after changes; report results and skipped checks.
+Run from the repository root:
 
-## Work Rules
-
-- Follow the global work rules configured for your harness.
-- Add only repository-specific workflow rules here.
-
-## At session start
-
-- Specify what context to read and how to identify the current task before editing.
-- Read applicable AGENTS.md files and relevant docs.
-- Confirm the task scope and active checkout; avoid loading unrelated project history.
-
-## Definition of Done
-
-- State the evidence required to consider a task complete.
-- The requested behavior works, relevant checks pass, and the diff has been reviewed.
-- Report changes, verification results, and remaining gaps.
-- Publishing is not required unless requested; identify blocked or unverified work clearly.
-
-## At the end of every task
-
-- Define how to hand off work and maintain project continuity without keeping a log.
-- Remove temporary files you created and keep the handoff concise.
-
-## Persistent Memory
-
-- Explain where durable knowledge belongs and what should not be saved.
-- Use the harness's persistent memory if available, or existing project documentation.
-- Keep notes concise; do not duplicate code, documented rules, or task history.
+- Python syntax: `python3 -c 'import ast; ast.parse(open("global/hooks/lint.py").read())'`
+- JSON: `for f in global/*.json; do python3 -m json.tool "$f" >/dev/null || echo "FAIL $f"; done`
+- Diff hygiene: `git diff HEAD --check`
+- No automated tests; check changed Markdown links by hand and report it.
