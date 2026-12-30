@@ -27,13 +27,9 @@ repository root:
 - Diff hygiene: `git diff --check`
 
 
-## Work Rules
-
-- Follow the global work rules in `~/.claude/rules/work-rules.md`.
-
 ## At session start
-- Read PROGRESS.md; read only task-relevant topics in DECISIONS.md.
-- Set PROGRESS.md "In Progress" to the task. Follow Verification for code changes.
+- Read only task-relevant topics in DECISIONS.md.
+- Follow Verification for code changes.
 
 ## Definition of Done
 
@@ -41,8 +37,6 @@ repository root:
 - Report what was verified, the commands run, and their results.
 
 ## At the end of every task
-- Overwrite PROGRESS.md "Current State" with outcome and verification; clear "In Progress" if verified. Otherwise retain it, record blockers in "Known Issues" and the next action in "Next Steps".
-- Remove stale/duplicate entries; no history or workflow rules in PROGRESS.md.
 - Update DECISIONS.md only for new/changed non-obvious choices: decision + reason, not code descriptions or process rules.
 
 ## Persistent Memory

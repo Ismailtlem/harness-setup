@@ -5,7 +5,6 @@ A minimal [AGENTS.md](https://agents.md) starter for frontend, backend, script, 
 ## Global setup — once per user
 
 - Merge [global/AGENTS.md](global/AGENTS.md) into `~/.claude/CLAUDE.md` (Claude Code) or `~/.codex/AGENTS.md` (Codex; `$CODEX_HOME/AGENTS.md` if configured).
-- Install [work-rules.md](global/rules/work-rules.md) at `~/.claude/rules/work-rules.md`; for other tools, merge it into their global instructions.
 - `global/` contains templates, not automatically loaded configuration. Preserve existing rules.
 
 ## Project setup — per repository
@@ -26,7 +25,6 @@ See [examples/darindex-api/](examples/darindex-api/README.md) for the actual `da
 - Claude Code [hooks](global/hooks/README.md): final lint checks and desktop notifications. Merge [settings.json](global/settings.json) into your global settings; do not overwrite existing configuration.
 
 - [GitHub MCP](global/README.md#github-mcp): reusable server configuration with an environment-variable placeholder for authentication.
-- Claude Code `/code-review` skill: reviews repository standards and task-prompt requirements. Install separately at `~/.claude/skills/code-review/SKILL.md`; not included here.
 
 ## Optional features
 

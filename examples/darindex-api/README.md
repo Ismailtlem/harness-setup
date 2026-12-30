@@ -12,7 +12,7 @@ This README is an explanatory wrapper, not a copied Darindex API document. There
 
 ## Reading the snapshot
 
-This is a documentation-only snapshot, not an application checkout. Commands, paths, workflow rules, and configuration references in the copied files belong to Darindex API, not `harness-setup`. Links to `pyproject.toml` and `tests/` require the source checkout; those implementation files are intentionally not duplicated. Likewise, `PROGRESS.md`, `DECISIONS.md`, `.ignore`, and user-global rules are source-project context, not included configuration.
+This is a documentation-only snapshot, not an application checkout. Commands, paths, workflow rules, and configuration references in the copied files belong to Darindex API, not `harness-setup`. Links to `pyproject.toml` and `tests/` require the source checkout; those implementation files are intentionally not duplicated. Likewise, `DECISIONS.md` and `.ignore` are source-project context, not included configuration.
 
 Darindex API has no tracked `CLAUDE.md`, so this example does not add one. For a new Claude Code project, the root starter's [CLAUDE.md](../../CLAUDE.md) demonstrates the separate `AGENTS.md` import.
 

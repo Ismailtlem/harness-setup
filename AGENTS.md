@@ -29,13 +29,12 @@
 ## Work Rules
 
 - Follow the global work rules configured for your harness.
-- For Claude Code, these are in `~/.claude/rules/work-rules.md`.
 - Add only repository-specific workflow rules here.
 
 ## At session start
 
 - Specify what context to read and how to identify the current task before editing.
-- Read applicable AGENTS.md files, relevant docs, and current progress notes if used.
+- Read applicable AGENTS.md files and relevant docs.
 - Confirm the task scope and active checkout; avoid loading unrelated project history.
 
 ## Definition of Done
@@ -48,8 +47,6 @@
 ## At the end of every task
 
 - Define how to hand off work and maintain project continuity without keeping a log.
-- If used, update PROGRESS.md with current state, verification, blockers, and next steps.
-- Update DECISIONS.md only for changed, non-obvious choices and their reasons.
 - Remove temporary files you created and keep the handoff concise.
 
 ## Persistent Memory
